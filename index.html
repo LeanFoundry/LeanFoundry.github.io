@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lean Foundry</title>
+<meta name="description" content="Lean, practical software and infrastructure. Minimal overhead, solid engineering, no unnecessary complexity. AI-assisted.">
+<link rel="icon" href="https://avatars.githubusercontent.com/u/370935695?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0d12; --panel:#11141b; --line:#232836; --line-strong:#343b4d;
+  --fg:#e9ecf2; --muted:#9aa3b5; --dim:#6f7890;
+  --accent:#f0b429; --accent-ink:#1a1405;
+  --mono:"JetBrains Mono",ui-monospace,monospace; --sans:"IBM Plex Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--fg);font:16px/1.6 var(--sans);-webkit-text-size-adjust:100%}
+body{min-height:100vh}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+
+header.top{border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:500 15px var(--mono)}
+.brand img{width:28px;height:28px;border-radius:6px}
+.top nav{display:flex;gap:28px;font:14px var(--mono);color:var(--muted)}
+.top nav a{text-decoration:none;transition:color .15s}
+.top nav a:hover{color:var(--fg)}
+
+.hero{padding:112px 0 88px;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:64px;align-items:center}
+.term{background:var(--panel);border:1px solid var(--line);border-radius:10px;font:14px/1.5 var(--mono);overflow:hidden}
+.term .bar{display:flex;gap:8px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.term .bar i{width:10px;height:10px;border-radius:50%;background:var(--line-strong)}
+.term .cmd{padding:18px 20px 8px;color:var(--dim)}
+.term .cmd b{color:var(--accent);font-weight:500}
+.term ol{list-style:none;padding:0 8px 12px}
+.term a{display:grid;grid-template-columns:minmax(0,1fr) 92px 92px;gap:12px;align-items:center;min-height:44px;padding:0 12px;border-radius:6px;text-decoration:none;transition:background .15s}
+.term a:hover{background:#181c26}
+.term .n{color:var(--fg);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.term .l{color:var(--muted)}
+.term .r{color:var(--dim);text-align:right}
+.term .r.on{color:var(--accent)}
+.term .grp{padding:14px 12px 4px;color:var(--dim)}
+.term .grp:first-child{padding-top:0}
+.nw{white-space:nowrap}
+.prompt{font:14px var(--mono);color:var(--dim);margin-bottom:28px}
+.prompt b{color:var(--accent);font-weight:500}
+h1{font:700 clamp(34px,4.2vw,64px)/1.08 var(--mono);letter-spacing:-.03em;max-width:15ch}
+h1 span{color:var(--accent)}
+.lede{margin-top:32px;font-size:20px;color:var(--muted);max-width:56ch}
+.hero .actions{margin-top:44px;display:flex;gap:16px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:6px;font:500 15px var(--mono);text-decoration:none;transition:background .15s,border-color .15s}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{background:#ffc94d}
+.btn.ghost{border:1px solid var(--line-strong);color:var(--fg)}
+.btn.ghost:hover{border-color:var(--muted)}
+.btn svg{width:18px;height:18px}
+
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;padding:72px 0 28px}
+h2{font:700 14px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.section-head p{font:14px var(--mono);color:var(--dim)}
+
+.group .project:last-child{border-bottom:0}
+.group+.group{margin-top:24px}
+.group-head{display:grid;grid-template-columns:72px minmax(0,1fr);gap:32px;align-items:baseline;padding:28px 0 20px;border-top:1px solid var(--line-strong)}
+.group-head .gi{font:500 14px var(--mono);color:var(--accent)}
+.group-head h3{font:700 20px/1.3 var(--mono);letter-spacing:-.01em}
+.group-head p{margin-top:6px;color:var(--muted);font-size:16px;max-width:70ch}
+.projects{list-style:none;border-top:1px solid var(--line)}
+.project{display:grid;grid-template-columns:72px minmax(0,1.1fr) minmax(0,1.4fr) 220px;gap:32px;padding:40px 0;border-bottom:1px solid var(--line)}
+.idx{font:500 14px var(--mono);color:var(--dim);padding-top:6px}
+.project h4{font:700 26px/1.2 var(--mono);letter-spacing:-.02em}
+.meta{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+.tag{font:12px/1 var(--mono);padding:6px 9px;border:1px solid var(--line-strong);border-radius:4px;color:var(--muted)}
+.tag.rel{border-color:rgba(240,180,41,.45);color:var(--accent)}
+.summary{font-size:17px;color:var(--fg)}
+.points{margin-top:14px;list-style:none;display:grid;gap:6px;color:var(--muted);font-size:15px}
+.points li{padding-left:20px;position:relative}
+.points li::before{content:"";position:absolute;left:2px;top:.72em;width:8px;height:1px;background:var(--accent)}
+.points code,.summary code,.group-head code{font:14px var(--mono);color:var(--fg);background:var(--panel);border:1px solid var(--line);padding:1px 6px;border-radius:4px;word-break:break-all}
+.note{margin-top:14px;font-size:14px;color:var(--dim)}
+.links{display:flex;flex-direction:column;gap:10px;padding-top:4px}
+.links a{display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:6px;font:14px var(--mono);text-decoration:none;color:var(--fg);transition:border-color .15s,background .15s}
+.links a:hover{border-color:var(--accent);background:var(--panel)}
+.links a span{color:var(--dim);transition:color .15s}
+.links a:hover span{color:var(--accent)}
+
+footer{margin-top:96px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:32px;font:13px var(--mono);color:var(--dim)}
+footer a{text-decoration:none}
+footer a:hover{color:var(--fg)}
+
+@media (max-width:1024px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:56px}
+  .term{max-width:560px}
+  .project,.group-head{grid-template-columns:48px minmax(0,1fr);gap:20px 24px}
+  .project .body,.project .links{grid-column:2}
+  .links{flex-direction:row;flex-wrap:wrap}
+  .links a{gap:16px}
+}
+@media (max-width:640px){
+  .term a{grid-template-columns:minmax(0,1fr) 84px;padding:0 10px}
+  .term .l{display:none}
+  .wrap{padding:0 20px}
+  .top nav{gap:18px}
+  .top nav .hide-sm{display:none}
+  .hero{padding:72px 0 64px}
+  .lede{font-size:18px}
+  .section-head{flex-direction:column;gap:8px;padding:56px 0 20px}
+  .project,.group-head{grid-template-columns:minmax(0,1fr);gap:16px}
+  .group-head{gap:4px}
+  .project .body,.project .links{grid-column:1}
+  .idx{padding:0}
+  .links a{flex:1 1 100%}
+  footer .wrap{padding:28px 20px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="https://avatars.githubusercontent.com/u/370935695?v=4" alt="" width="28" height="28">Lean Foundry</a>
+    <nav aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="https://github.com/LeanFoundry">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+      <p class="prompt"><b>$</b> github.com/LeanFoundry</p>
+      <h1>Lean, practical software and <span>infrastructure.</span></h1>
+      <p class="lede">Minimal overhead, solid engineering, no unnecessary complexity. <span class="nw">AI-assisted.</span> Five open-source projects in three groups: web browsers, developer tools, and Office apps for Android.</p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">See the projects</a>
+        <a class="btn ghost" href="https://github.com/LeanFoundry">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          GitHub organization
+        </a>
+      </div>
+      </div>
+      <div class="term" aria-label="Repository index">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <p class="cmd"><b>$</b> ls LeanFoundry</p>
+        <ol>
+          <li class="grp"># web browsers</li>
+          <li><a href="#p1"><span class="n">sprig-windows</span><span class="l">Rust</span><span class="r on">v0.1.0</span></a></li>
+          <li><a href="#p2"><span class="n">sprig-android</span><span class="l">Kotlin</span><span class="r on">v0.1.0</span></a></li>
+          <li class="grp"># developer tools</li>
+          <li><a href="#p3"><span class="n">mg-nano</span><span class="l">Go</span><span class="r">no release</span></a></li>
+          <li><a href="#p4"><span class="n">herdr-plus-desktop</span><span class="l">JavaScript</span><span class="r">no release</span></a></li>
+          <li class="grp"># office apps for android</li>
+          <li><a href="#p5"><span class="n">artcraft-android</span><span class="l">Rust</span><span class="r">no release</span></a></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" aria-labelledby="projects-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="projects-title">Projects</h2>
+        <p>5 public repositories in 3 groups</p>
+      </div>
+      <section class="group" id="browsers" aria-labelledby="browsers-title">
+        <div class="group-head">
+          <div class="gi">A</div>
+          <div>
+            <h3 id="browsers-title">Web browsers</h3>
+            <p>Sprig, on Windows and Android. Both strip tracking parameters such as <code>utm_source</code> from copied links.</p>
+          </div>
+        </div>
+        <ol class="projects">
+        <li class="project" id="p1">
+          <div class="idx">01</div>
+          <div>
+            <h4>Sprig for Windows</h4>
+            <div class="meta"><span class="tag">Rust</span><span class="tag">WebView2</span><span class="tag rel">v0.1.0</span></div>
+          </div>
+          <div class="body">
+            <p class="summary">A small, keyboard-friendly web browser for Windows 11. The release <code>sprig.exe</code> is about 2.5 MB.</p>
+            <ul class="points">
+              <li>Tabs, navigation and window controls in one row; the address field sits in the active tab (Ctrl+L)</li>
+              <li>Ctrl+K searches open tabs; inactive tabs sleep after 30 minutes</li>
+              <li>Split view, spaces and profiles, web apps, reader view</li>
+              <li>Chrome Web Store extensions</li>
+            </ul>
+          </div>
+          <div class="links">
+            <a href="https://leanfoundry.github.io/sprig-windows/">Website <span aria-hidden="true">&#8599;</span></a>
+            <a href="https://github.com/LeanFoundry/sprig-windows">Repository <span aria-hidden="true">&#8599;</span></a>
+          </div>
+        </li>
+
+        <li class="project" id="p2">
+          <div class="idx">02</div>
+          <div>
+            <h4>Sprig for Android</h4>
+            <div class="meta"><span class="tag">Kotlin</span><span class="tag">GeckoView</span><span class="tag rel">v0.1.0</span></div>
+          </div>
+          <div class="body">
+            <p class="summary">An Android web browser built on GeckoView, the Firefox engine. Android 8.0 or newer, arm64.</p>
+            <ul class="points">
+              <li>Tabs and private tabs; a one-row toolbar at the bottom or top that hides on scroll</li>
+              <li>Firefox extensions from addons.mozilla.org or any .xpi file</li>
+              <li>No crash reporting and no analytics in the app's own code</li>
+            </ul>
+          </div>
+          <div class="links">
+            <a href="https://leanfoundry.github.io/sprig-android/">Website <span aria-hidden="true">&#8599;</span></a>
+            <a href="https://github.com/LeanFoundry/sprig-android">Repository <span aria-hidden="true">&#8599;</span></a>
+          </div>
+        </li>
+        </ol>
+      </section>
+
+      <section class="group" id="devtools" aria-labelledby="devtools-title">
+        <div class="group-head">
+          <div class="gi">B</div>
+          <div>
+            <h3 id="devtools-title">Developer tools</h3>
+            <p>For programs that call LLM APIs, and for people who work on remote machines over SSH.</p>
+          </div>
+        </div>
+        <ol class="projects">
+        <li class="project" id="p3">
+          <div class="idx">03</div>
+          <div>
+            <h4>mg-nano</h4>
+            <div class="meta"><span class="tag">Go</span><span class="tag">Library or server</span></div>
+          </div>
+          <div class="body">
+            <p class="summary">LLM API translation inside a Go program. Your code speaks OpenAI Chat Completions; mg-nano sends each provider its own API: Anthropic Messages, OpenAI Responses or Chat Completions.</p>
+            <ul class="points">
+              <li>Models that share a name balance load and fail over</li>
+              <li>Each request writes one JSON log line with tokens, cost and duration</li>
+              <li>Adds 1.2 MB to an app that already links JSON, slog and an HTTP server; 9.1 MB as a static server binary</li>
+              <li>No cgo, one dependency: <code>go get github.com/LeanFoundry/mg-nano</code></li>
+            </ul>
+          </div>
+          <div class="links">
+            <a href="https://leanfoundry.github.io/mg-nano/">Website <span aria-hidden="true">&#8599;</span></a>
+            <a href="https://github.com/LeanFoundry/mg-nano">Repository <span aria-hidden="true">&#8599;</span></a>
+          </div>
+        </li>
+
+        <li class="project" id="p4">
+          <div class="idx">04</div>
+          <div>
+            <h4>herdr-plus-desktop</h4>
+            <div class="meta"><span class="tag">JavaScript</span><span class="tag">Herdr mod</span></div>
+          </div>
+          <div class="body">
+            <p class="summary">SFTP browser, port forwarding and a small editor for the <a href="https://herdr.dev">Herdr</a> desktop app, in one mod called "remote".</p>
+            <ul class="points">
+              <li>SFTP: two panels; drag files between machines</li>
+              <li>Editor: syntax colours; warns if a file changed since you opened it</li>
+              <li>Port forwarding: Local, Remote and SOCKS tunnels with an on/off switch; they reconnect by themselves</li>
+              <li>Nothing installed on servers; uses your own OpenSSH config, keys and ssh-agent</li>
+            </ul>
+          </div>
+          <div class="links">
+            <a href="https://github.com/LeanFoundry/herdr-plus-desktop">Repository <span aria-hidden="true">&#8599;</span></a>
+          </div>
+        </li>
+        </ol>
+      </section>
+
+      <section class="group" id="office" aria-labelledby="office-title">
+        <div class="group-head">
+          <div class="gi">C</div>
+          <div>
+            <h3 id="office-title">Office apps for Android</h3>
+            <p>A fork of an unofficial Android port. Everything not listed below follows upstream.</p>
+          </div>
+        </div>
+        <ol class="projects">
+        <li class="project" id="p5">
+          <div class="idx">05</div>
+          <div>
+            <h4>ArtCraft Android</h4>
+            <div class="meta"><span class="tag">Rust</span><span class="tag">Fork</span></div>
+          </div>
+          <div class="body">
+            <p class="summary">A fork of <a href="https://github.com/MostafaXS1/artcraft-android">MostafaXS1/artcraft-android</a>, the unofficial Android port of the ArtCraft apps.</p>
+            <ul class="points">
+              <li>SharePoint in the Android system file picker, as a separate optional app with MSAL sign-in</li>
+              <li>A shared font pack: Carlito, Caladea, Liberation and Noto symbols</li>
+              <li>Smaller Office apps: DeckCraft 197.6 MB to 49.9 MB (75% smaller), GridCraft 117.8 MB to 49.8 MB (58% smaller)</li>
+            </ul>
+            <p class="note">Not affiliated with or endorsed by ArtCraft / Storytold or Microsoft.</p>
+          </div>
+          <div class="links">
+            <a href="https://leanfoundry.github.io/artcraft-android/">Website <span aria-hidden="true">&#8599;</span></a>
+            <a href="https://github.com/LeanFoundry/artcraft-android">Repository <span aria-hidden="true">&#8599;</span></a>
+          </div>
+        </li>
+        </ol>
+      </section>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Lean Foundry</span>
+    <a href="https://github.com/LeanFoundry">github.com/LeanFoundry</a>
+  </div>
+</footer>
+</body>
+</html>
