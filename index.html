@@ -139,7 +139,7 @@ footer a:hover{color:var(--fg)}
       <div>
       <p class="prompt"><b>$</b> github.com/LeanFoundry</p>
       <h1>Lean, practical software and <span>infrastructure.</span></h1>
-      <p class="lede">Minimal overhead, solid engineering, no unnecessary complexity. <span class="nw">AI-assisted.</span> Five open-source projects in three groups: web browsers, developer tools, and Office apps for Android.</p>
+      <p class="lede">Minimal overhead, solid engineering, no unnecessary complexity. <span class="nw">AI-assisted.</span> Six open-source projects in four groups: web browsers, developer tools, Office apps for Android, and self-hosted services.</p>
       <div class="actions">
         <a class="btn primary" href="#projects">See the projects</a>
         <a class="btn ghost" href="https://github.com/LeanFoundry">
@@ -160,6 +160,8 @@ footer a:hover{color:var(--fg)}
           <li><a href="#p4"><span class="n">herdr-plus-desktop</span><span class="l">JavaScript</span><span class="r">no release</span></a></li>
           <li class="grp"># office apps for android</li>
           <li><a href="#p5"><span class="n">artcraft-android</span><span class="l">Rust</span><span class="r on">lf-0.7.5-1</span></a></li>
+          <li class="grp"># self-hosted services</li>
+          <li><a href="#p6"><span class="n">tempstore</span><span class="l">Go</span><span class="r">no release</span></a></li>
         </ol>
       </div>
     </div>
@@ -169,7 +171,7 @@ footer a:hover{color:var(--fg)}
     <div class="wrap">
       <div class="section-head">
         <h2 id="projects-title">Projects</h2>
-        <p>5 public repositories in 3 groups</p>
+        <p>6 public repositories in 4 groups</p>
       </div>
       <section class="group" id="browsers" aria-labelledby="browsers-title">
         <div class="group-head">
@@ -302,6 +304,38 @@ footer a:hover{color:var(--fg)}
           <div class="links">
             <a href="https://leanfoundry.github.io/artcraft-android/">Website <span aria-hidden="true">&#8599;</span></a>
             <a href="https://github.com/LeanFoundry/artcraft-android">Repository <span aria-hidden="true">&#8599;</span></a>
+          </div>
+        </li>
+        </ol>
+      </section>
+
+      <section class="group" id="selfhosted" aria-labelledby="selfhosted-title">
+        <div class="group-head">
+          <div class="gi">D</div>
+          <div>
+            <h3 id="selfhosted-title">Self-hosted services</h3>
+            <p>Run on your own server with Docker Compose or as one binary. No database and no external service.</p>
+          </div>
+        </div>
+        <ol class="projects">
+        <li class="project" id="p6">
+          <div class="idx">06</div>
+          <div>
+            <h4>tempstore</h4>
+            <div class="meta"><span class="tag">Go</span><span class="tag">Docker</span></div>
+          </div>
+          <div class="body">
+            <p class="summary">Temporary file sharing. Upload any file in the browser or with curl, choose how long it lives, and share the download link until it expires.</p>
+            <ul class="points">
+              <li>Expiry from seconds up to 7 days by default; expired links return 404 and the files are deleted</li>
+              <li>Optional bearer token for uploads; downloads stay public by link</li>
+              <li>Standard library only: a 6.8 MB static binary in a 15.7 MB container image</li>
+              <li>Container runs as non-root with a read-only filesystem and no Linux capabilities</li>
+            </ul>
+            <p class="note">No storage quota or rate limiting: put public instances behind your own proxy and limits.</p>
+          </div>
+          <div class="links">
+            <a href="https://github.com/LeanFoundry/tempstore">Repository <span aria-hidden="true">&#8599;</span></a>
           </div>
         </li>
         </ol>
