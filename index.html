@@ -139,7 +139,7 @@ footer a:hover{color:var(--fg)}
       <div>
       <p class="prompt"><b>$</b> github.com/LeanFoundry</p>
       <h1>Lean, practical software and <span>infrastructure.</span></h1>
-      <p class="lede">Minimal overhead, solid engineering, no unnecessary complexity. <span class="nw">AI-assisted.</span> Seven open-source projects in four groups: web browsers, developer tools, Office apps for Android, and self-hosted services.</p>
+      <p class="lede">Minimal overhead, solid engineering, no unnecessary complexity. <span class="nw">AI-assisted.</span> Eight open-source projects in four groups: web browsers, developer tools, Office apps for Android, and self-hosted services.</p>
       <div class="actions">
         <a class="btn primary" href="#projects">See the projects</a>
         <a class="btn ghost" href="https://github.com/LeanFoundry">
@@ -163,6 +163,7 @@ footer a:hover{color:var(--fg)}
           <li><a href="#p6"><span class="n">artcraft-android</span><span class="l">Rust</span><span class="r on">lf-0.7.5-1</span></a></li>
           <li class="grp"># self-hosted services</li>
           <li><a href="#p7"><span class="n">tempstore</span><span class="l">Go</span><span class="r">no release</span></a></li>
+          <li><a href="#p8"><span class="n">pqlite</span><span class="l">Go</span><span class="r on">v0.1.0</span></a></li>
         </ol>
       </div>
     </div>
@@ -172,7 +173,7 @@ footer a:hover{color:var(--fg)}
     <div class="wrap">
       <div class="section-head">
         <h2 id="projects-title">Projects</h2>
-        <p>7 projects in 4 groups</p>
+        <p>8 projects in 4 groups</p>
       </div>
       <section class="group" id="browsers" aria-labelledby="browsers-title">
         <div class="group-head">
@@ -337,7 +338,7 @@ footer a:hover{color:var(--fg)}
           <div class="gi">D</div>
           <div>
             <h3 id="selfhosted-title">Self-hosted services</h3>
-            <p>Run on your own server with Docker Compose or as one binary. No database and no external service.</p>
+            <p>File sharing and a database for your own server. Each is one static binary and needs no other service.</p>
           </div>
         </div>
         <ol class="projects">
@@ -359,6 +360,28 @@ footer a:hover{color:var(--fg)}
           </div>
           <div class="links">
             <a href="https://github.com/LeanFoundry/tempstore">Repository <span aria-hidden="true">&#8599;</span></a>
+          </div>
+        </li>
+
+        <li class="project" id="p8">
+          <div class="idx">08</div>
+          <div>
+            <h4>pqlite</h4>
+            <div class="meta"><span class="tag">Go</span><span class="tag">Linux and macOS</span><span class="tag rel">v0.1.0</span></div>
+          </div>
+          <div class="body">
+            <p class="summary">A PostgreSQL 18.7 compatible server that keeps its data in one SQLite file. Connect with <code>psql</code> or any PostgreSQL driver.</p>
+            <ul class="points">
+              <li>26.7 MB of memory after start, in a 30 MB binary</li>
+              <li>76 to 89% of PostgreSQL's speed on pgbench, with less than a third of its memory</li>
+              <li>Optional streaming to S3, with restore to a chosen time</li>
+              <li>Optional read replica; you promote it by hand</li>
+            </ul>
+            <p class="note">Covers much of PostgreSQL, not all: 51.9% of its regression test output matches. One write transaction runs at a time.</p>
+          </div>
+          <div class="links">
+            <a href="https://leanfoundry.github.io/pqlite/">Website <span aria-hidden="true">&#8599;</span></a>
+            <a href="https://github.com/LeanFoundry/pqlite">Repository <span aria-hidden="true">&#8599;</span></a>
           </div>
         </li>
         </ol>
