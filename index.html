@@ -165,8 +165,9 @@ footer a:hover{color:var(--fg)}
           <li class="grp"># self-hosted services</li>
           <li><a href="#p8"><span class="n">tempstore</span><span class="l">Go</span><span class="r">no release</span></a></li>
           <li><a href="#p9"><span class="n">pqlite</span><span class="l">Go</span><span class="r on">v0.1.0</span></a></li>
+          <li><a href="#p10"><span class="n">bloodgate</span><span class="l">Blood</span><span class="r on">v0.1.0</span></a></li>
           <li class="grp"># remote access</li>
-          <li><a href="#p10"><span class="n">haven-lite</span><span class="l">Kotlin</span><span class="r on">v0.1.0</span></a></li>
+          <li><a href="#p11"><span class="n">haven-lite</span><span class="l">Kotlin</span><span class="r on">v0.1.0</span></a></li>
         </ol>
       </div>
     </div>
@@ -176,7 +177,7 @@ footer a:hover{color:var(--fg)}
     <div class="wrap">
       <div class="section-head">
         <h2 id="projects-title">Projects</h2>
-        <p>10 projects in 5 groups</p>
+        <p>11 projects in 5 groups</p>
       </div>
       <section class="group" id="browsers" aria-labelledby="browsers-title">
         <div class="group-head">
@@ -363,7 +364,7 @@ footer a:hover{color:var(--fg)}
           <div class="gi">D</div>
           <div>
             <h3 id="selfhosted-title">Self-hosted services</h3>
-            <p>File sharing and a database for your own server. Each is one static binary and needs no other service.</p>
+            <p>File sharing, a database and a web server for your own machine. Each is one binary and needs no other service.</p>
           </div>
         </div>
         <ol class="projects">
@@ -409,6 +410,27 @@ footer a:hover{color:var(--fg)}
             <a href="https://github.com/LeanFoundry/pqlite">Repository <span aria-hidden="true">&#8599;</span></a>
           </div>
         </li>
+
+        <li class="project" id="p10">
+          <div class="idx">10</div>
+          <div>
+            <h4>bloodgate</h4>
+            <div class="meta"><span class="tag">Blood</span><span class="tag">Linux</span><span class="tag rel">v0.1.0</span></div>
+          </div>
+          <div class="body">
+            <p class="summary">A web server and reverse proxy in one 4.3 MB program, inspired by <a href="https://github.com/blackshrub/jetgate">jetgate</a>.</p>
+            <ul class="points">
+              <li>3.3 times the style sheets per second of nginx on one core, in a test with static files from an app frontend</li>
+              <li>4.4 MB of memory at rest, against 27.2 MB for nginx and 6.3 MB for lighttpd</li>
+              <li>A mistake in the configuration comes with the line to write instead</li>
+            </ul>
+            <p class="note">Not for production yet. No HTTPS for visitors and no HTTP/2.</p>
+          </div>
+          <div class="links">
+            <a href="https://leanfoundry.github.io/bloodgate/">Website <span aria-hidden="true">&#8599;</span></a>
+            <a href="https://github.com/LeanFoundry/bloodgate">Repository <span aria-hidden="true">&#8599;</span></a>
+          </div>
+        </li>
         </ol>
       </section>
 
@@ -421,8 +443,8 @@ footer a:hover{color:var(--fg)}
           </div>
         </div>
         <ol class="projects">
-        <li class="project" id="p10">
-          <div class="idx">10</div>
+        <li class="project" id="p11">
+          <div class="idx">11</div>
           <div>
             <h4>haven-lite</h4>
             <div class="meta"><span class="tag">Kotlin</span><span class="tag">Fork</span><span class="tag rel">v0.1.0</span></div>
