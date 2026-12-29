@@ -95,6 +95,7 @@ h3 a:focus-visible::after{outline:2px solid var(--accent);outline-offset:3px;bor
 .rack::after{right:12px}
 .rack ul{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:12px;height:100%}
 .unit,.pane{border-radius:6px;padding:16px 16px 6px}
+.unit:last-child:nth-child(odd){grid-column:1/-1}
 .win:not(.big),.unit,.pane{display:grid;grid-template-columns:148px minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:0 16px;align-items:start}
 .item:is(.win:not(.big),.unit,.pane) .txt{display:contents}
 .item:is(.win:not(.big),.unit,.pane) .pic{grid-row:1/3}
@@ -167,6 +168,7 @@ footer a:hover{color:var(--fg)}
 <symbol id="a10" viewBox="0 0 240 150"><rect x="0" y="0" width="240" height="150" rx="0" fill="#182032" /><path d="M8 48H74M8 78H74M8 108H74" fill="none" stroke="#d5dceb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="14 9"/><path d="M160 62C190 62 184 32 214 32M160 80H214M160 98C190 98 184 122 214 122" fill="none" stroke="#e5735c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M72 142V62a46 46 0 0 1 92 0v80Z" fill="#e5735c"/><path d="M86 142V64a32 32 0 0 1 64 0v78Z" fill="#0b0d12"/><path d="M102 36v50M118 32v54M134 36v50M88 60h60" fill="none" stroke="#e5735c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><path d="M97 84h10l-5 10zM113 84h10l-5 10zM129 84h10l-5 10z" fill="#e5735c"/><rect x="212" y="23" width="18" height="18" rx="4" fill="#33405d" /><circle cx="221" cy="32" r="3" fill="#6fbf9b"/><rect x="212" y="71" width="18" height="18" rx="4" fill="#33405d" /><circle cx="221" cy="80" r="3" fill="#6fbf9b"/><rect x="212" y="113" width="18" height="18" rx="4" fill="#33405d" /><circle cx="221" cy="122" r="3" fill="#6fbf9b"/></symbol>
 <symbol id="a11" viewBox="0 0 240 150"><rect x="0" y="0" width="240" height="150" rx="0" fill="#182032" /><rect x="18" y="16" width="164" height="100" rx="7" fill="#0b0d12" /><rect x="25" y="23" width="150" height="86" rx="3" fill="#2d5b9e" /><path d="M25 88C62 60 100 100 175 54V109H25Z" fill="#234a85"/><rect x="40" y="36" width="60" height="38" rx="3" fill="#e9edf5" /><rect x="40" y="36" width="60" height="9" rx="3" fill="#7ba7e6" /><rect x="47" y="53" width="38" height="4" rx="2.0" fill="#a7b1c6"/><rect x="47" y="62" width="26" height="4" rx="2.0" fill="#a7b1c6"/><rect x="88" y="116" width="24" height="14" rx="0" fill="#3a4560" /><rect x="66" y="130" width="68" height="6" rx="3" fill="#3a4560" /><rect x="154" y="40" width="62" height="102" rx="10" fill="#0b0d12" stroke="#8b96ae" stroke-width="3"/><rect x="161" y="50" width="48" height="76" rx="3" fill="#2d5b9e" /><path d="M161 104C176 90 190 108 209 88V126H161Z" fill="#234a85"/><rect x="167" y="58" width="28" height="20" rx="2" fill="#e9edf5" /><rect x="167" y="58" width="28" height="5" rx="2" fill="#7ba7e6" /><rect x="177" y="132" width="16" height="3" rx="1.5" fill="#8b96ae"/><path d="M186 82l0 20 5-5 4 9 4-2-4-8 7 0z" fill="#fff" stroke="#0b0d12" stroke-width="1.5"/></symbol>
 <symbol id="a12" viewBox="0 0 240 150"><rect x="0" y="0" width="240" height="150" rx="0" fill="#182032" /><path d="M62 75H178" fill="none" stroke="#33405d" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" /><path d="M62 75H178" fill="none" stroke="#0b0d12" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" /><path d="M66 75H172" fill="none" stroke="#f0b429" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 9"/><rect x="14" y="32" width="56" height="86" rx="6" fill="#33405d" /><rect x="21" y="40" width="42" height="18" rx="3" fill="#182032" /><circle cx="29" cy="49" r="3" fill="#6fbf9b"/><rect x="38" y="47" width="18" height="4" rx="2.0" fill="#3a4560"/><rect x="21" y="66" width="42" height="18" rx="3" fill="#182032" /><circle cx="29" cy="75" r="3" fill="#6fbf9b"/><rect x="38" y="73" width="18" height="4" rx="2.0" fill="#3a4560"/><rect x="21" y="92" width="42" height="18" rx="3" fill="#182032" /><circle cx="29" cy="101" r="3" fill="#6fbf9b"/><rect x="38" y="99" width="18" height="4" rx="2.0" fill="#3a4560"/><rect x="168" y="22" width="58" height="106" rx="10" fill="#0b0d12" stroke="#8b96ae" stroke-width="3"/><rect x="176" y="34" width="42" height="42" rx="3" fill="#e9edf5" /><rect x="180" y="38" width="11" height="11" rx="0" fill="#0b0d12" /><rect x="203" y="38" width="11" height="11" rx="0" fill="#0b0d12" /><rect x="180" y="61" width="11" height="11" rx="0" fill="#0b0d12" /><rect x="195" y="41" width="4" height="4" rx="0" fill="#0b0d12" /><rect x="195" y="49" width="5" height="5" rx="0" fill="#0b0d12" /><rect x="203" y="56" width="5" height="5" rx="0" fill="#0b0d12" /><rect x="211" y="62" width="4" height="4" rx="0" fill="#0b0d12" /><rect x="196" y="61" width="5" height="5" rx="0" fill="#0b0d12" /><rect x="203" y="68" width="5" height="5" rx="0" fill="#0b0d12" /><rect x="184" y="53" width="4" height="4" rx="0" fill="#0b0d12" /><rect x="183" y="41" width="5" height="5" rx="0" fill="#e9edf5" /><rect x="206" y="41" width="5" height="5" rx="0" fill="#e9edf5" /><rect x="183" y="64" width="5" height="5" rx="0" fill="#e9edf5" /><rect x="178" y="88" width="38" height="5" rx="2.5" fill="#d5dceb"/><rect x="178" y="100" width="24" height="5" rx="2.5" fill="#f0b429"/></symbol>
+<symbol id="a13" viewBox="0 0 240 150"><rect x="0" y="0" width="240" height="150" rx="0" fill="#182032" /><path d="M100 75H150M150 34V116M150 34H178M150 75H178M150 116H178" fill="none" stroke="#6fbf9b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><rect x="20" y="16" width="84" height="118" rx="8" fill="#e9edf5" /><circle cx="62" cy="50" r="20" fill="#2f7d6b"/><circle cx="62" cy="46" r="6" fill="#e9edf5"/><path d="M62 48V59" fill="none" stroke="#e9edf5" stroke-width="6" stroke-linecap="round" /><rect x="32" y="82" width="60" height="12" rx="3" fill="#c3ccde" /><rect x="32" y="104" width="60" height="16" rx="4" fill="#f0b429" /><rect x="178" y="18" width="44" height="32" rx="5" fill="#4a7cc4" /><rect x="178" y="59" width="44" height="32" rx="5" fill="#33405d" /><rect x="178" y="100" width="44" height="32" rx="5" fill="#9cc0f2" /><path d="M191 34l6 6 12-12M191 75l6 6 12-12" fill="none" stroke="#e9edf5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><path d="M191 116l6 6 12-12" fill="none" stroke="#182032" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /></symbol>
 </svg>
 <header class="top">
   <div class="wrap">
@@ -277,6 +279,13 @@ footer a:hover{color:var(--fg)}
               <h3><a href="#p12">Link</a></h3>
               <p class="what">VPN with a portal for people's own devices</p>
               <div class="foot"><p class="meta"><span>Go</span><span class="rel">v1.0.0</span></p><div class="links"><a href="https://leanfoundry.github.io/link/" aria-label="Link: website">Site</a><a href="https://github.com/LeanFoundry/link" aria-label="Link: repository">Code</a></div></div>
+            </div>
+          </li>
+          <li class="item unit"><svg class="pic" viewBox="0 0 240 150" aria-hidden="true"><use href="#a13"/></svg>
+            <div class="txt">
+              <h3><a href="#p13">Casdoor fork</a></h3>
+              <p class="what">Single sign-on for self-hosted apps</p>
+              <div class="foot"><p class="meta"><span>Go</span><span class="rel">lf-v1.0.0</span></p><div class="links"><a href="https://leanfoundry.github.io/casdoor/" aria-label="Casdoor fork: website">Site</a><a href="https://github.com/LeanFoundry/casdoor" aria-label="Casdoor fork: repository">Code</a></div></div>
             </div>
           </li>
           </ul>
@@ -528,6 +537,25 @@ footer a:hover{color:var(--fg)}
                 <p class="note">Needs a domain name. Tested with the sing-box app on Linux, not on a phone.</p>
     </div>
     <div class="links"><a href="https://leanfoundry.github.io/link/" aria-label="Link: website">Site</a><a href="https://github.com/LeanFoundry/link" aria-label="Link: repository">Code</a></div>
+  </div>
+</dialog>
+<dialog class="sheet" id="p13" aria-labelledby="t13">
+  <form method="dialog"><button aria-label="Close"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></form>
+  <svg class="pic" viewBox="0 0 240 150" aria-hidden="true"><use href="#a13"/></svg>
+  <div class="in">
+    <h2 id="t13">Casdoor fork</h2>
+    <p class="meta"><span>Go</span><span class="rel">lf-v1.0.0</span></p>
+    <div class="more">
+                <p>A fork of <a href="https://github.com/casdoor/casdoor">Casdoor</a> 4.27.1 for small servers, not affiliated with that project. Runs in Docker or on Kubernetes.</p>
+                <ul>
+                  <li>Connects apps that support OpenID Connect</li>
+                  <li>People sign in with a password or their Google account</li>
+                  <li>Second factor from an authenticator app</li>
+                  <li>SQLite or Postgres; 14 MB of memory when idle</li>
+                </ul>
+                <p class="note">Needs a domain name. Google sign-in has not been tested with a real account.</p>
+    </div>
+    <div class="links"><a href="https://leanfoundry.github.io/casdoor/" aria-label="Casdoor fork: website">Site</a><a href="https://github.com/LeanFoundry/casdoor" aria-label="Casdoor fork: repository">Code</a></div>
   </div>
 </dialog>
 
